@@ -1,0 +1,175 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h4 class="fw-bold mb-4">🎓 Student Wallet</h4>
+
+{% if not student %}
+
+<!-- LOGIN / ACCESS CARD -->
+<div class="card shadow-sm border-0 p-4 p-md-5 mx-auto" style="max-width: 700px; border-radius: 20px;">
+    <div class="text-center mb-4">
+        <h5 class="fw-bold mb-2">Access Your Wallet</h5>
+        <p class="text-muted mb-0">Enter your matric number and PIN to view your wallet dashboard.</p>
+    </div>
+
+    <form method="post">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Matric Number</label>
+                <input name="matric_no" class="form-control form-control-lg" placeholder="e.g. AU2023/CSC/001" required>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">4-Digit PIN</label>
+                <input name="pin" type="password" maxlength="4" class="form-control form-control-lg" placeholder="••••"
+                    required>
+            </div>
+        </div>
+
+        <button class="btn btn-primary w-100 mt-4 btn-lg">
+            Open Wallet
+        </button>
+    </form>
+</div>
+
+{% else %}
+
+<!-- BALANCE CARD -->
+<div class="card border-0 shadow-sm text-dark p-4 mb-4"
+    style="border-radius: 24px; background: linear-gradient(135deg, #27d7b6 0%, #20c7b7 100%);">
+
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+            <div class="small fw-semibold mb-2">
+                ✅ Available Balance
+            </div>
+            <h1 class="fw-bold mb-1">{{ student.balance_kredit }} Kredit</h1>
+            <div class="text-dark opacity-75">
+                {{ student.full_name }} • {{ student.matric_no }}
+            </div>
+        </div>
+
+        <div class="text-end">
+            <a href="/agent/topup" class="btn btn-dark px-4 py-2 rounded-pill">
+                + Add Money
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 22px;">
+    <h6 class="fw-bold mb-3">Quick Actions</h6>
+
+    <div class="row g-3 text-center">
+        <div class="col-6 col-md-4">
+            <a href="/student/transfer" class="text-decoration-none text-dark">
+                <div class="card border-0 bg-light p-4 h-100 hover-card">
+                    <div class="fs-3 mb-2">💸</div>
+                    <div class="fw-semibold">Send Kredit</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <a href="/vendor/pay" class="text-decoration-none text-dark">
+                <div class="card border-0 bg-light p-4 h-100 hover-card">
+                    <div class="fs-3 mb-2">🏪</div>
+                    <div class="fw-semibold">Pay Vendor</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <a href="/student/balance" class="text-decoration-none text-dark">
+                <div class="card border-0 bg-light p-4 h-100 hover-card">
+                    <div class="fs-3 mb-2">🔄</div>
+                    <div class="fw-semibold">Refresh Wallet</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- RECENT TRANSACTIONS -->
+<div class="card border-0 shadow-sm p-4" style="border-radius: 22px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0">Recent Transactions</h6>
+        <small class="text-muted">Latest activity</small>
+    </div>
+
+    <div class="d-flex flex-column gap-3">
+
+        {% for t in txs %}
+        <div class="tx-card p-3 bg-light d-flex justify-content-between align-items-center"
+            style="border-radius: 16px; animation-delay: {{ loop.index0 * 0.08 }}s;">
+
+            <div class="d-flex align-items-start gap-3">
+
+                {% if t.tx_type == "TOPUP" %}
+                <div class="tx-icon tx-topup">💰</div>
+                {% elif t.tx_type == "PAYMENT" %}
+                <div class="tx-icon tx-payment">🏪</div>
+                {% elif t.tx_type == "TRANSFER" %}
+                <div class="tx-icon tx-transfer">🔄</div>
+                {% else %}
+                <div class="tx-icon bg-white">📄</div>
+                {% endif %}
+
+                <div>
+                    {% if t.tx_type == "TOPUP" %}
+                    <div class="fw-semibold text-success">Top-up</div>
+                    <small class="text-muted">
+                        From {{ t.agent.full_name if t.agent else "Agent" }}
+                    </small>
+
+                    {% elif t.tx_type == "PAYMENT" %}
+                    <div class="fw-semibold text-warning">Payment</div>
+                    <small class="text-muted">
+                        To {{ t.vendor.business_name if t.vendor else "Vendor" }}
+                    </small>
+
+                    {% elif t.tx_type == "TRANSFER" %}
+                    <div class="fw-semibold text-primary">Transfer</div>
+                    <small class="text-muted">
+                        Sent to
+                        {% if t.receiver_student %}
+                        {{ t.receiver_student.full_name }}
+                        {% else %}
+                        {{ t.reference.replace("TO:", "") if t.reference else "Student" }}
+                        {% endif %}
+                    </small>
+
+                    {% else %}
+                    <div class="fw-semibold">{{ t.tx_type }}</div>
+                    <small class="text-muted">Transaction</small>
+                    {% endif %}
+
+                    <div class="small text-muted mt-1">
+                        {{ t.created_at.strftime("%Y-%m-%d %H:%M") }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end">
+                {% if t.tx_type == "TOPUP" %}
+                <div class="fw-bold text-success">+{{ t.amount_kredit }}</div>
+                {% else %}
+                <div class="fw-bold text-dark">-{{ t.amount_kredit }}</div>
+                {% endif %}
+                <small class="text-muted">Kredit</small>
+            </div>
+
+        </div>
+        {% else %}
+        <div class="text-center text-muted py-4">
+            No transactions yet.
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

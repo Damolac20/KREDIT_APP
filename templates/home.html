@@ -1,0 +1,326 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<!-- HERO -->
+<div class="card border-0 shadow-sm p-4 p-md-5 mb-5"
+  style="border-radius: 28px; background: linear-gradient(135deg, #0d6efd 0%, #20c997 100%); color: white;">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="mb-2 fw-semibold text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">
+        LAN-Based Campus Payment System
+      </div>
+
+      <h1 class="fw-bold mb-3" style="font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.1;">
+        💳 Kredit Campus
+      </h1>
+
+      <p class="mb-4 fs-5" style="max-width: 700px; color: rgba(255,255,255,0.92);">
+        A smart digital wallet system for campus transactions. Students, vendors, agents, and administrators can access
+        secure payment services over a local network.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill">Campus Wallet</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill">LAN Enabled</span>
+        <span class="badge bg-light text-dark px-3 py-2 rounded-pill">Fast Transactions</span>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm p-4 text-dark"
+        style="border-radius: 24px; background: rgba(255,255,255,0.95);">
+        <h5 class="fw-bold mb-3">System Highlights</h5>
+
+        <div class="mb-3">
+          <div class="fw-semibold">⚡ Fast Access</div>
+          <small class="text-muted">Quick wallet and payment access within the campus network.</small>
+        </div>
+
+        <div class="mb-3">
+          <div class="fw-semibold">🔐 Secure Roles</div>
+          <small class="text-muted">Separate access for students, vendors, agents, and admin.</small>
+        </div>
+
+        <div>
+          <div class="fw-semibold">🌐 Minimal Internet Need</div>
+          <small class="text-muted">Internet is only needed when agents confirm external funding.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if not session.get("role") %}
+
+<!-- ROLE SELECTION -->
+<div class="text-center mb-4">
+  <h3 class="fw-bold">Choose Your Access Role</h3>
+  <p class="text-muted mb-0">Sign in to continue with the right dashboard for your role.</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+
+  <!-- STUDENT -->
+  <div class="col-lg-3 col-md-6">
+    <div class="card border-0 shadow-sm h-100 text-center p-4 hover-card" style="border-radius: 24px;">
+      <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+        style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); font-size: 2rem;">
+        🎓
+      </div>
+  
+      <h5 class="fw-bold">Student</h5>
+      <p class="text-muted small mb-4">
+        Access your wallet, check balance, and perform campus transactions.
+      </p>
+  
+      <div class="mt-auto">
+        <a href="/student/balance" class="btn btn-primary w-100 mb-2">Login</a>
+        <small class="text-muted d-block">
+          Student wallets are created by agents.
+        </small>
+      </div>
+    </div>
+    </div>
+
+  <!-- VENDOR -->
+  <div class="col-lg-3 col-md-6">
+    <a href="/vendor/login" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm h-100 text-center p-4 hover-card" style="border-radius: 24px;">
+        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+          style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); font-size: 2rem;">
+          🏪
+        </div>
+  
+        <h5 class="fw-bold">Vendor</h5>
+        <p class="text-muted small mb-0">
+          Accept payments from student wallets across the campus network.
+        </p>
+      </div>
+    </a>
+    </div>
+
+  <!-- AGENT -->
+  <div class="col-lg-3 col-md-6">
+    <a href="/agent/login" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm h-100 text-center p-4 hover-card" style="border-radius: 24px;">
+        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+          style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); font-size: 2rem;">
+          💰
+        </div>
+  
+        <h5 class="fw-bold">Agent</h5>
+        <p class="text-muted small mb-0">
+          Fund student wallets and manage external value conversion into Kredit.
+        </p>
+      </div>
+    </a>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="col-lg-3 col-md-6">
+      <a href="/admin/login" class="text-decoration-none text-dark">
+        <div class="card border-0 shadow-sm h-100 text-center p-4 hover-card" style="border-radius: 24px;">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+            style="width: 80px; height: 80px; border-radius: 24px; background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); font-size: 2rem;">
+            ⚙️
+          </div>
+    
+          <h5 class="fw-bold">Admin</h5>
+          <p class="text-muted small mb-0">
+            Manage users, transactions, exchange rates, and platform activity.
+          </p>
+        </div>
+      </a>
+      </div>
+
+</div>
+
+<!-- INFO STRIP -->
+<div class="row g-4 mt-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 22px;">
+      <h6 class="fw-bold">🏫 Built for Campus Use</h6>
+      <p class="text-muted mb-0 small">
+        Designed to support student and vendor transactions within a school environment.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 22px;">
+      <h6 class="fw-bold">📡 Local Network Operation</h6>
+      <p class="text-muted mb-0 small">
+        Internal transactions can run smoothly over LAN without full internet dependence.
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 22px;">
+      <h6 class="fw-bold">🔄 Agent-Assisted Funding</h6>
+      <p class="text-muted mb-0 small">
+        Wallet funding can involve internet only when agents confirm external payments.
+      </p>
+    </div>
+  </div>
+</div>
+
+{% else %}
+
+<!-- LOGGED IN DASHBOARD -->
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+  <div>
+    <h3 class="fw-bold mb-1">Welcome back</h3>
+    <p class="text-muted mb-0">
+      You are logged in as <span class="fw-semibold text-dark">{{ session.get("role").capitalize() }}</span>.
+    </p>
+  </div>
+
+  <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill" style="font-size: 0.95rem;">
+    Active Role: {{ session.get("role").capitalize() }}
+  </span>
+</div>
+
+<div class="row g-4">
+
+  {% if session.get("role") == "student" %}
+  <div class="col-lg-6">
+    <a href="/student/balance" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm p-4 h-100 hover-card" style="border-radius: 24px;">
+        <div class="d-flex align-items-center">
+          <div class="me-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); font-size: 1.8rem;">
+            🎓
+          </div>
+          <div>
+            <h5 class="mb-1 fw-bold">Student Dashboard</h5>
+            <small class="text-muted">
+              Check balance, send Kredit, and view recent wallet activity.
+            </small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endif %}
+
+  {% if session.get("role") == "vendor" %}
+  <div class="col-lg-6">
+    <a href="/vendor/pay" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm p-4 h-100 hover-card" style="border-radius: 24px;">
+        <div class="d-flex align-items-center">
+          <div class="me-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); font-size: 1.8rem;">
+            🏪
+          </div>
+          <div>
+            <h5 class="mb-1 fw-bold">Vendor Terminal</h5>
+            <small class="text-muted">
+              Accept payments from student wallets quickly and securely.
+            </small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endif %}
+
+  {% if session.get("role") == "agent" %}
+  <div class="col-lg-6">
+    <a href="/agent/topup" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm p-4 h-100 hover-card" style="border-radius: 24px;">
+        <div class="d-flex align-items-center">
+          <div class="me-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); font-size: 1.8rem;">
+            💰
+          </div>
+          <div>
+            <h5 class="mb-1 fw-bold">Agent Funding Console</h5>
+            <small class="text-muted">
+              Add Kredit to student wallets after confirming payments.
+            </small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-lg-6">
+    <a href="/agent/transactions" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm p-4 h-100 hover-card" style="border-radius: 24px;">
+        <div class="d-flex align-items-center">
+          <div class="me-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); font-size: 1.8rem;">
+            📄
+          </div>
+          <div>
+            <h5 class="mb-1 fw-bold">Funding History</h5>
+            <small class="text-muted">
+              Review recent wallet funding transactions handled by agents.
+            </small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-lg-6">
+    <a href="/agent/register-student" class="text-decoration-none text-dark"></a>
+      <div class="card border-0 shadow-sm p-4 h-100 hover-card" style="border-radius: 24px;">
+        <div class="d-flex align-items-center">
+          <div class="me-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); font-size: 1.8rem;">
+            🎓
+          </div>
+          <div>
+            <h5 class="mb-1 fw-bold">Register Student</h5>
+            <small class="text-muted">
+              Create new student wallet accounts securely.
+            </small>
+          </div>
+        </div>
+      </div>
+    </a>
+    </div>
+  {% endif %}
+
+  {% if session.get("role") == "admin" %}
+  <div class="col-lg-6">
+    <a href="/admin" class="text-decoration-none text-dark">
+      <div class="card border-0 shadow-sm p-4 h-100 hover-card" style="border-radius: 24px;">
+        <div class="d-flex align-items-center">
+          <div class="me-3 d-flex align-items-center justify-content-center"
+            style="width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); font-size: 1.8rem;">
+            ⚙️
+          </div>
+          <div>
+            <h5 class="mb-1 fw-bold">Admin Dashboard</h5>
+            <small class="text-muted">
+              Monitor users, rates, and system-wide transaction activity.
+            </small>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endif %}
+
+</div>
+
+<div class="card border-0 shadow-sm p-4 mt-4" style="border-radius: 22px;">
+  <h6 class="fw-bold mb-2">System Note</h6>
+  <p class="text-muted mb-0">
+    Kredit Campus is designed to operate mainly on a local area network. Internet access is primarily needed only when
+    agents confirm external funding into the wallet system.
+  </p>
+</div>
+
+<div class="text-center mt-4">
+  <a href="/logout" class="btn btn-outline-secondary px-4 rounded-pill">
+    Logout
+  </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

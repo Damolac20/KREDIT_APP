@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Exchange Rate</h4>
+  <a class="btn btn-outline-primary btn-sm" href="/admin">Back to Admin</a>
+</div>
+
+<form method="post" class="card p-3 mt-3">
+  <label class="form-label">Naira per 1 Kredit</label>
+  <input name="naira_per_kredit" type="number" min="1" value="{{ rate.naira_per_kredit }}" class="form-control" required>
+  <button class="btn btn-dark mt-3">Update Rate</button>
+</form>
+{% endblock %}

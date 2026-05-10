@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h4>Transactions</h4>
+  <a class="btn btn-outline-primary btn-sm" href="/admin">Back to Admin</a>
+</div>
+
+<div class="card p-3 mt-3">
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th>Date</th><th>Type</th><th>Student</th><th>Vendor</th><th>Agent</th><th>Amount</th><th>Ref</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in txs %}
+          <tr>
+            <td>{{ t.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td>{{ t.tx_type }}</td>
+            <td>{{ t.student.matric_no }}</td>
+            <td>{{ t.vendor.business_name if t.vendor else "-" }}</td>
+            <td>{{ t.agent.full_name if t.agent else "-" }}</td>
+            <td>{{ t.amount_kredit }} Kredit</td>
+            <td>{{ t.reference if t.reference else "-" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

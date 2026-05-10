@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h4 class="fw-bold mb-4">🎓 Register Student</h4>
+
+<div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 22px;">
+    <h5 class="fw-bold mb-3">Create Student Wallet</h5>
+
+    <form method="post">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Matric Number</label>
+                <input name="matric_no" class="form-control" required>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label">Full Name</label>
+                <input name="full_name" class="form-control" required>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">4-Digit PIN</label>
+                <input name="pin" type="password" maxlength="4" class="form-control" required>
+            </div>
+        </div>
+
+        <button class="btn btn-success mt-3">Create Student</button>
+    </form>
+</div>
+
+<div class="card border-0 shadow-sm p-4" style="border-radius: 22px;">
+    <h6 class="fw-bold mb-3">Recent Students</h6>
+
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Matric No</th>
+                <th>Full Name</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.matric_no }}</td>
+                <td>{{ s.full_name }}</td>
+                <td>{{ s.balance_kredit }} Kredit</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h4>Send Kredit</h4>
+
+<div class="card p-3 mt-3">
+
+    <form method="POST">
+
+        <input class="form-control mb-2" name="sender_matric" placeholder="Your Matric" required>
+
+        <input class="form-control mb-2" name="receiver_matric" placeholder="Receiver Matric" required>
+
+        <input class="form-control mb-2" name="pin" placeholder="PIN" required>
+
+        <input class="form-control mb-3" name="amount" placeholder="Amount (Kredit)" required>
+
+        <button class="btn btn-primary w-100">Send Kredit</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

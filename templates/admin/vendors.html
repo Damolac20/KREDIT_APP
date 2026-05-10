@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold">🏪 Manage Vendors</h4>
+
+  <a class="btn btn-outline-primary btn-sm" href="/admin">
+    Back to Admin
+  </a>
+</div>
+
+<!-- CREATE VENDOR -->
+<form method="post" class="card p-3 mt-3">
+  <div class="row g-2">
+    <div class="col-md-8">
+      <label class="form-label">Business Name</label>
+      <input name="business_name" class="form-control" required>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">4-Digit PIN</label>
+      <input name="pin" type="password" maxlength="4" class="form-control" required>
+    </div>
+  </div>
+
+  <button class="btn btn-success mt-3">
+    Create Vendor
+  </button>
+</form>
+
+<!-- VENDOR TABLE -->
+<div class="card p-3 mt-3">
+  <h6>Vendors</h6>
+
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Balance</th>
+          <th>Status</th>
+          <th style="width:360px;">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for v in vendors %}
+        <tr>
+          <td>{{ v.business_name }}</td>
+
+          <td>{{ v.balance_kredit }} Kredit</td>
+
+          <td>
+            {% if v.is_active %}
+            <span class="badge bg-success">Active</span>
+            {% else %}
+            <span class="badge bg-danger">Inactive</span>
+            {% endif %}
+          </td>
+
+          <td>
+            <!-- RESET PIN -->
+            <form method="post" action="{{ url_for('admin_reset_vendor_pin', vendor_id=v.id) }}" class="mb-2">
+
+              <div class="input-group input-group-sm">
+                <input name="new_pin" type="password" maxlength="4" class="form-control" placeholder="New PIN" required>
+
+                <button class="btn btn-outline-dark">
+                  Reset PIN
+                </button>
+              </div>
+            </form>
+
+            <!-- ACTIVATE / DEACTIVATE -->
+            {% if v.is_active %}
+            <form method="post" action="{{ url_for('admin_deactivate_vendor', vendor_id=v.id) }}"
+              onsubmit="return confirm('Deactivate {{ v.business_name }}?');">
+
+              <button class="btn btn-sm btn-outline-danger">
+                Deactivate
+              </button>
+            </form>
+            {% else %}
+            <form method="post" action="{{ url_for('admin_activate_vendor', vendor_id=v.id) }}">
+
+              <button class="btn btn-sm btn-outline-success">
+                Activate
+              </button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-muted py-4">
+            No vendors found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

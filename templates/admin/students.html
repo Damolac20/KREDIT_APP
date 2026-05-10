@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold">🎓 Manage Students</h4>
+
+    <a class="btn btn-outline-secondary btn-sm" href="/admin">
+        ← Back to Admin
+    </a>
+</div>
+
+<!-- CREATE STUDENT -->
+<div class="card shadow-sm p-4 mb-4">
+    <h6 class="mb-3">Create New Student</h6>
+
+    <form method="post">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Matric Number</label>
+                <input name="matric_no" class="form-control" required>
+            </div>
+
+            <div class="col-md-5">
+                <label class="form-label">Full Name</label>
+                <input name="full_name" class="form-control" required>
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">4-Digit PIN</label>
+                <input name="pin" maxlength="4" type="password" class="form-control" required>
+            </div>
+        </div>
+
+        <button class="btn btn-primary mt-3">
+            Create Student
+        </button>
+    </form>
+</div>
+
+<!-- STUDENT TABLE -->
+<div class="card shadow-sm p-4">
+    <h6 class="mb-3">Registered Students</h6>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Matric</th>
+                    <th>Name</th>
+                    <th>Wallet</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th style="width:360px;">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>
+                        <span class="fw-semibold">{{ s.matric_no }}</span>
+                    </td>
+
+                    <td>{{ s.full_name }}</td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            {{ s.balance_kredit }} Kredit
+                        </span>
+                    </td>
+
+                    <td>
+                        {% if s.is_active %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ s.created_at.strftime("%Y-%m-%d") }}</td>
+
+                    <td>
+                        <!-- RESET PIN -->
+                        <form method="post" action="{{ url_for('admin_reset_student_pin', student_id=s.id) }}"
+                            class="mb-2">
+
+                            <div class="input-group input-group-sm">
+                                <input name="new_pin" maxlength="4" type="password" class="form-control"
+                                    placeholder="New PIN" required>
+
+                                <button class="btn btn-outline-dark">
+                                    Reset PIN
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- ACTIVATE / DEACTIVATE -->
+                        {% if s.is_active %}
+                        <form method="post" action="{{ url_for('admin_deactivate_student', student_id=s.id) }}"
+                            onsubmit="return confirm('Deactivate {{ s.matric_no }}?');">
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Deactivate
+                            </button>
+                        </form>
+                        {% else %}
+                        <form method="post" action="{{ url_for('admin_activate_student', student_id=s.id) }}">
+
+                            <button class="btn btn-sm btn-outline-success">
+                                Activate
+                            </button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">
+                        No students found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

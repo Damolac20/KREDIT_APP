@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h4 class="fw-bold mb-4">💼 Agent Wallet Funding</h4>
+
+<div class="row g-4">
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 p-4" style="border-radius: 22px;">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h5 class="fw-bold mb-1">Credit Student Wallet</h5>
+          <p class="text-muted mb-0">Convert paid naira into Kredit for campus use.</p>
+        </div>
+        <span class="badge bg-success px-3 py-2">Agent</span>
+      </div>
+
+      <div class="alert alert-success border-0">
+        Current Rate: <strong>₦{{ rate.naira_per_kredit }} = 1 Kredit</strong>
+      </div>
+
+      <form method="post">
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Logged-in Agent</label>
+          <input class="form-control form-control-lg" value="{{ agent.full_name }} ({{ agent.staff_id }})" readonly>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Student Matric Number</label>
+          <input name="matric_no" class="form-control form-control-lg" placeholder="Enter student matric number"
+            required>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Amount Paid (₦)</label>
+          <input name="naira_amount" type="number" min="1" class="form-control form-control-lg"
+            placeholder="Enter amount in naira" required>
+        </div>
+
+        <button class="btn btn-success btn-lg w-100 fw-semibold">
+          Credit Wallet
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+
+    <div class="card shadow-sm border-0 p-4 mb-4" style="border-radius: 22px;">
+      <h5 class="fw-bold mb-3">Funding Notes</h5>
+
+      <div class="mb-3">
+        <div class="fw-semibold">🌐 Internet-Assisted Funding</div>
+        <small class="text-muted">
+          Internet may be used only when confirming external payments before wallet crediting.
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <div class="fw-semibold">🏫 LAN-Based Usage</div>
+        <small class="text-muted">
+          Once credited, students can spend Kredit across the campus local network without internet.
+        </small>
+      </div>
+
+      <div>
+        <div class="fw-semibold">⚡ Instant Wallet Update</div>
+        <small class="text-muted">
+          Successful top-ups immediately increase the student’s available Kredit balance.
+        </small>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 p-4"
+      style="border-radius: 22px; background: linear-gradient(135deg, #daf7e8 0%, #b8efd1 100%);">
+      <h6 class="fw-bold mb-2">Agent Reminder</h6>
+      <p class="mb-0 text-muted">
+        Confirm payment receipt before crediting any student wallet.
+      </p>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
